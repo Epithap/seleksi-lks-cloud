@@ -9,7 +9,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: epithap/seleksi-lks-cloud   # otomatis jadi <owner>/<repo>, contoh: budi123/flask-training-app
+  IMAGE_NAME: ${{ github.repository }}  # otomatis jadi <owner>/<repo>, contoh: budi123/flask-training-app
 
 jobs:
   build-and-push:
