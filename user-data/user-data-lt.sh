@@ -2,13 +2,15 @@
 set -euo pipefail
 exec > >(tee /var/log/user-data.log | logger -t user-data) 2>&1
 
-dnf update -y
-dnf install -y docker cronie
-systemctl enable --now docker crond
-usermod -aG docker ec2-user
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -y
+apt-get install -y docker.io awscli cron
 
-mkdir -p /home/ec2-user/app-logs
-chown ec2-user:ec2-user /home/ec2-user/app-logs
+systemctl enable --now docker cron
+usermod -aG docker ubuntu
+
+mkdir -p /home/ubuntu/app-logs
+chown ubuntu:ubuntu /home/ubuntu/app-logs
 mkdir -p /opt/scripts
 
 cat > /opt/scripts/upload_log.sh << 'EOF'
@@ -16,7 +18,7 @@ cat > /opt/scripts/upload_log.sh << 'EOF'
 set -euo pipefail
 BUCKET="epithap-logs-0812"
 PREFIX="logs"
-LOG_FILE="/home/ec2-user/app-logs/access.log"
+LOG_FILE="/home/ubuntu/app-logs/access.log"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 HOSTNAME=$(hostname)
 S3_KEY="${PREFIX}/access-${HOSTNAME}-${TIMESTAMP}.log"
@@ -39,5 +41,5 @@ docker run -d \
   -e DB_PASS='admin123' \
   -e DB_NAME=training_db \
   -p 5000:5000 \
-  -v /home/ec2-user/app-logs:/var/log/app \
+  -v /home/ubuntu/app-logs:/var/log/app \
   ghcr.io/epithap/seleksi-lks-cloud:latest
