@@ -1,8 +1,8 @@
 #!/bin/bash
-PREFIX="budi"                          # prefix identitas siswa
-GHCR_OWNER="budi123"                   # username GitHub siswa
-GHCR_IMAGE="ghcr.io/${GHCR_OWNER}/flask-training-app"
-ALB_NAME="${PREFIX}-alb"               # nama ALB dari materi 3
+PREFIX="epithap"                       # prefix identitas siswa
+GHCR_OWNER="epithap"                   # username GitHub siswa (wajib huruf kecil)
+GHCR_IMAGE="ghcr.io/${GHCR_OWNER}/seleksi-lks-cloud"
+ALB_NAME="${PREFIX}-alb"               # nama ALB dari materi 3              # nama ALB dari materi 3
 
 
 echo "==================================================="
